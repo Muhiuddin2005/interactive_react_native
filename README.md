@@ -1,97 +1,81 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# TikTok Clone - React Native Interactive Application
 
-# Getting Started
+A feature-rich, high-performance **TikTok Clone** mobile application built using **React Native**, **TypeScript**, and **React Navigation**. Designed with rich modern UI aesthetics, interactive dark-mode components, and smooth 3D animations.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 🌟 Executive Summary for Project Lead
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+This repository contains the complete implementation of the TikTok mobile client experience, featuring authentic social video interactions, state management, and modern UI micro-animations.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## ✨ Key Features & Technical Highlights
 
-# OR using Yarn
-yarn start
+### 1. 🎬 Cinematic 3D Video Feed
+- **Edge-to-Edge Display**: Full screen video rendering with translucent status bar integration (`Dimensions.get('screen')`).
+- **3D Perspective Flip (`rotateX`)**: Interactive card perspective rotation (`12deg` to `-12deg`) as users scroll between videos.
+- **Parallax Vertical Shift & Depth Scale**: Dynamic card scaling (`0.82x` to `1.0x`) and non-focused item dimming (`0.25` opacity) using native driver `Animated.FlatList` interpolations.
+
+### 2. ❤️ Interactive Double Tap & Pop-Up Animations
+- **Double Tap Pop Heart**: Screen-centered spring pop-up heart animation (`1.3x` scale with smooth opacity fade out) on video like toggling.
+- **Dynamic Counters**: Real-time optimistic like & comment count updates using immutable state patterns.
+
+### 3. 💬 Dark-Mode Sliding Comment Sheet
+- **TikTok-Style Modal**: Custom sliding bottom sheet modal (`65%` height) with dark theme (#181818).
+- **Letter Avatars & Dynamic Colors**: Random vibrant avatar colors (`#6C5CE7`, `#00CEC9`, etc.) generated per commenter.
+- **Immutable Comment Additions**: Prepends new user comments to top of list (`index 0`).
+
+### 4. 🔒 Authentication & Guarded Routing
+- **Mandatory Form Validation**: Enforced required validation on both Username/Email and Password inputs.
+- **Staggered Entrance UI**: Spring scale logo entrance with slide-up form inputs.
+- **Conditional Stack Router**: Clean separation between `AuthStack` and `AppStack` via `AuthContext`.
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+- **Framework**: React Native 0.86.2
+- **Language**: TypeScript 5.8.3
+- **Navigation**: React Navigation 7.0 (Native Stack)
+- **State Management**: React Context API & Local State Hooks
+- **Build Toolchain**: Android SDK 36 (compileSdk) / SDK 35 (targetSdk), NDK r27 (`27.1.12297006`), OpenJDK 21 (JBR)
+
+---
+
+## 📦 Offline APK Build Instructions
+
+### Standalone Offline APK Location
+After compiling the bundle, the APK binary can be located at:
+
+```
+android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Step 2: Build and run your app
+### Steps to Re-build Offline APK
+1. **Bundle Offline JavaScript Assets**:
+   ```bash
+   npx react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res/
+   ```
+2. **Build Standalone APK**:
+   ```bash
+   cd android
+   ./gradlew assembleDebug
+   ```
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+---
 
-### Android
+## 🚀 Running Locally
 
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+2. **Start Dev Server**:
+   ```bash
+   npx expo start --android
+   ```
+3. **Run on Android Emulator**:
+   ```bash
+   npx react-native run-android
+   ```
